@@ -13,8 +13,8 @@
     "prebuild": "node ./scripts/native.js prebuild"
   },
   "dependencies": {
-    "babel-preset-expo": "~58.0.27",
-    "expo": "^58.1.0",
+    "babel-preset-expo": "~58.0.28",
+    "expo": "^58.1.1",
     "expo-build-properties": "~58.0.12",
     "expo-font": "~58.0.8",
     "expo-splash-screen": "~58.0.15",
