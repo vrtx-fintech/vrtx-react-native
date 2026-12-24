@@ -13,9 +13,9 @@ import { join } from 'path';
  *
  * An unrecognised value therefore runs the caller against sandbox with no
  * error. vrtx-flutter shipped two pub.dev releases exactly that way, with
- * production unreachable, and it would be invisible here too: the iOS job's
- * only Swift compilation is gated behind signing secrets, so nothing in CI
- * compiles these bridges at all.
+ * production unreachable, and it would be invisible here too: the example app
+ * installs the published package, so nothing in CI compiles the bridges in this
+ * repository.
  *
  * The native sources are read as text rather than imported: importing the
  * module would call `requireNativeModule('VrtxSdk')`, and no amount of mocking
