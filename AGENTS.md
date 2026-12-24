@@ -29,6 +29,21 @@ Notes:
   projects are Git-ignored.
 - Rebuild after native changes; a Metro reload is not enough.
 
+## Checks
+
+CI runs these from the repository root; run them before pushing:
+
+```bash
+npm ci
+npm run lint
+npm run format:check
+npm run build
+npm test
+npm run test:workflows
+```
+
+`npm run lint:fix` and `npm run format` apply fixes.
+
 ## Running the demo
 
 Needs Node.js, plus Xcode/CocoaPods (iOS) or JDK 21 and the Android SDK
