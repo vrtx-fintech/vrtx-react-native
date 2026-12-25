@@ -1,16 +1,20 @@
 # Dependency maintenance
 
-The SDK build and the Expo example use independent npm lockfiles. Update both
-when a fix affects their shared Expo tooling. Keep React and React Native on
-the versions selected by Expo SDK 58.
+The SDK and the Expo example have independent npm lockfiles. Update both when a
+fix affects their shared Expo tooling, and keep React and React Native on the
+versions selected by Expo SDK 58.
 
-The Expo fingerprint tool uses the matching interface retained by minimatch 11. The SDK's Expo module scripts use the public glob function supported by
-glob 14. Keep legacy Jest dependencies on their upstream interfaces.
+Prefer `npm update <package>` over an override. An override also blocks later
+fixes, so add one only when a parent's version range excludes the fixed release:
 
-Validate the locked SDK with `npm ci`, `npm run lint`, `npm run build`,
-`npm run test`, and `npm run test:workflows`. Install the example separately
-with `npm --prefix example ci --ignore-scripts`, then verify its Expo
-fingerprint or native build. Audit each lockfile from its own directory.
+- `@expo/fingerprint` → `minimatch` 11: it still asks for `^10.2.6`.
+- `glob@13` → `glob` 14: `expo-module-scripts` still asks for `^13.0.0`. Jest
+  stays on `glob` 7.
 
-[Minimatch advisory](https://github.com/advisories/GHSA-g3hv-75wg-m249) ·
-[glob advisory](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4)
+Remove each override once its parent accepts the fixed version.
+
+`parse5` 7 comes from Jest's jsdom 20 and is test-only. Its fix is in
+`parse5` 8, which jsdom 20 does not accept.
+
+To validate, run the checks in `AGENTS.md`, then `npm audit` in the root and in
+`example/`.

@@ -43,9 +43,7 @@
     "prepare": "expo-module prepare",
     "prepublishOnly": "expo-module prepublishOnly",
     "expo-module": "expo-module",
-    "release": "echo \"Releases are published by CI: Actions -> Release. See README > Releasing.\" && exit 1",
-    "open:ios": "xed example/ios",
-    "open:android": "npm run android --",
+    "release": "echo \"Releases are published by CI: Actions -> Release. See AGENTS.md.\" && exit 1",
     "android": "npm --prefix example run android --",
     "ios": "npm --prefix example run ios --",
     "test:workflows": "node --test scripts/__tests__/*.test.cjs"
@@ -53,10 +51,10 @@
   "devDependencies": {
     "@react-native/assets-registry": "^0.88.0",
     "@types/react": "~19.3.0",
-    "babel-preset-expo": "~58.0.26",
-    "expo": "^58.0.26",
-    "expo-module-scripts": "56.0.3",
-    "oxfmt": "^0.79.0",
+    "babel-preset-expo": "~58.0.14",
+    "expo": "^58.0.12",
+    "expo-module-scripts": "^56.0.3",
+    "oxfmt": "^0.80.0",
     "oxlint": "^1.68.0",
     "react": "19.3.1",
     "react-native": "0.88.1"
@@ -68,28 +66,9 @@
   },
   "overrides": {
     "@expo/fingerprint": {
-      "minimatch": "11.0.9"
+      "minimatch": "^11.0.13"
     },
-    "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.9"
-    },
-    "brace-expansion@1": "1.1.21",
-    "brace-expansion@5": "5.0.12",
-    "eslint-plugin-react-hooks": {
-      "zod": "4.6.6"
-    },
-    "expo-module-scripts": {
-      "glob": "14.0.6"
-    },
-    "js-yaml@3": "3.15.2",
-    "js-yaml@4": "4.3.2",
-    "node-forge": "1.4.4",
-    "test-exclude@7": {
-      "glob": "14.0.6",
-      "minimatch": "11.0.9"
-    },
-    "ws@7": "7.5.11",
-    "ws@8": "8.21.0"
+    "glob@13": "^14.0.9"
   },
   "jest": {
     "preset": "expo-module-scripts"
