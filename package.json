@@ -43,9 +43,7 @@
     "prepare": "expo-module prepare",
     "prepublishOnly": "expo-module prepublishOnly",
     "expo-module": "expo-module",
-    "release": "echo \"Releases are published by CI: Actions -> Release. See README > Releasing.\" && exit 1",
-    "open:ios": "xed example/ios",
-    "open:android": "npm run android --",
+    "release": "echo \"Releases are published by CI: Actions -> Release. See AGENTS.md.\" && exit 1",
     "android": "npm --prefix example run android --",
     "ios": "npm --prefix example run ios --",
     "test:workflows": "node --test scripts/__tests__/*.test.cjs"

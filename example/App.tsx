@@ -113,7 +113,6 @@ function createAppTheme(theme: VrtxThemeOptions) {
     light: {
       background: backgrounds.primary ?? '#FBF9FF',
       surface: backgrounds.secondary ?? '#F6F0FF',
-      field: backgrounds.primary ?? '#FBF9FF',
       preview: fills.primary ?? '#F0E7FF',
       border: fills.tertiary ?? '#CEB6F4',
       primary: colors.allBrands?.primary ?? '#7C3AED',
@@ -134,9 +133,6 @@ function createAppTheme(theme: VrtxThemeOptions) {
       buttonLabel: colors.allBrands?.buttonLabel ?? '#FFFFFF',
       textPrimary: '#FBF9FF',
       textSecondary: '#D7C8E6',
-      textTertiary: '#B9A5CC',
-      activeFill: '#4A286A',
-      vibrant: '#B69AFB',
     },
     spacing: {
       xs: spacing.xs ?? 4,
@@ -243,12 +239,7 @@ export default function App() {
       style={styles.keyboardAvoidingView}
     >
       <SafeAreaView style={[styles.container, isDark && styles.containerDark]}>
-        <StatusBar
-          barStyle={isDark ? 'light-content' : 'dark-content'}
-          backgroundColor={
-            isDark ? appTheme.dark.background : appTheme.light.background
-          }
-        />
+        <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
 
         <View style={styles.hero}>
           <View style={[styles.preview, isDark && styles.previewDark]} />
@@ -509,8 +500,8 @@ function Dropdown({
   value,
 }: DropdownProps) {
   const selected = options.find((option) => option.value === value);
-  const isScrollable = options.length > 3;
-  const triggerRef = useRef<View>(null);
+  const isScrollable = options.length > DROPDOWN_VISIBLE_ROWS;
+  const triggerRef = useRef<React.ComponentRef<typeof View>>(null);
   const [menuPosition, setMenuPosition] = useState<{
     left: number;
     top: number;
@@ -812,7 +803,7 @@ const styles = StyleSheet.create({
     height: DROPDOWN_VISIBLE_ROWS * DROPDOWN_ROW_HEIGHT,
   },
   dropdownOption: {
-    minHeight: 40,
+    minHeight: DROPDOWN_ROW_HEIGHT,
     justifyContent: 'center',
     paddingHorizontal: appTheme.spacing.md,
     marginHorizontal: appTheme.spacing.xs + 2,

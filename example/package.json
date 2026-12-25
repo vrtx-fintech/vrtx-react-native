@@ -6,10 +6,8 @@
   "scripts": {
     "start": "expo start",
     "android": "node ./scripts/native.js android",
-    "android:dev": "npm run android --",
     "ios": "node ./scripts/native.js ios",
     "postinstall": "npm run prebuild",
-    "ios:dev": "npm run ios --",
     "prebuild": "node ./scripts/native.js prebuild"
   },
   "dependencies": {
