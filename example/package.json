@@ -11,13 +11,13 @@
     "prebuild": "node ./scripts/native.js prebuild"
   },
   "dependencies": {
-    "babel-preset-expo": "~58.0.27",
-    "expo": "^58.1.0",
+    "babel-preset-expo": "~59.0.5",
+    "expo": "^59.0.6",
     "expo-build-properties": "~58.0.12",
     "expo-font": "~58.0.8",
-    "expo-splash-screen": "~58.0.15",
+    "expo-splash-screen": "~59.0.5",
     "react": "19.3.1",
-    "react-native": "0.88.1",
+    "react-native": "0.89.1",
     "vrtx-react-native": "^0.1.105"
   },
   "devDependencies": {
